@@ -2,9 +2,9 @@
 
 A red, black, and cream desktop theme inspired by Persona 5 for Hyprland on CachyOS. The public edition includes the After Hours wallpaper, the Night Express animation, an optional Quickshell topbar, and the Kitty color palette.
 
-[![Phantom Shift showcase preview](media/showcase-preview.jpg)](media/phantom-encore.mp4)
+[![Phantom Shift showcase preview](media/showcase-preview.jpg)](https://cdn.jsdelivr.net/gh/Kiritocroft/phantom-shift@542f9e16363d20da07e89dc13e605159bcec6f95/media/phantom-encore.mp4)
 
-[Watch or download Phantom Encore (40 seconds, 1080p)](media/phantom-encore.mp4)
+[Watch Phantom Encore (40 seconds, 1080p)](https://cdn.jsdelivr.net/gh/Kiritocroft/phantom-shift@542f9e16363d20da07e89dc13e605159bcec6f95/media/phantom-encore.mp4) · [Download MP4](https://raw.githubusercontent.com/Kiritocroft/phantom-shift/main/media/phantom-encore.mp4)
 
 The showcase combines demo desktop recordings with staged boot, login, lock-screen, and T3 Code scenes. The timings are from one warm launch run on the demo machine and measure how long Hyprland took to see each new window.
 
