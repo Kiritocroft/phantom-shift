@@ -1,0 +1,8 @@
+.env
+.env.*
+*.log
+*.sqlite*
+*.db
+*.pem
+*.key
+__pycache__/

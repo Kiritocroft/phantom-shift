@@ -1,0 +1,19 @@
+#!/usr/bin/bash
+# One bounded reclaim per shell session. Never target applications or disk swap.
+set -eu
+[[ $(awk 'NR>1 {print $1}' /proc/swaps) == /dev/zram0 ]] || exit 0
+awk '/^SwapFree:/ {exit !($2 > 1048576)}' /proc/meminfo || exit 0
+for unit in caelestia phantom-topbar; do
+    path=$(systemctl --user show --value -p ControlGroup "$unit.service") || continue
+    [[ $path == */app.slice/"$unit.service" ]] || continue
+    group=/sys/fs/cgroup$path
+    [[ -w $group/memory.reclaim && -r $group/memory.swap.current ]] || continue
+    (( $(<"$group/memory.current") > 300*1024*1024 )) || continue
+    (( $(<"$group/memory.swap.current") < 16*1024*1024 )) || continue
+    # Keep at least 128 MiB of anonymous working space in the requested budget.
+    anon=$(awk '$1 == "anon" {print int($2/1048576)}' "$group/memory.stat")
+    budget=$((anon - 128))
+    (( budget > 0 )) || continue
+    if (( budget > 128 )); then budget=128; fi
+    echo "${budget}M swappiness=max" > "$group/memory.reclaim" || continue
+done

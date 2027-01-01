@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -eu
+case "${1:-}" in
+  discord) exec gtk-launch discord ;;
+  spotify) exec gtk-launch spotify ;;
+  whatsapp) exec xdg-open https://web.whatsapp.com/ ;;
+  t3) exec gtk-launch com.t3tools.T3Code ;;
+  *) exit 2 ;;
+esac
